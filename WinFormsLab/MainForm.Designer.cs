@@ -19,6 +19,7 @@ namespace WinFormsLab
             this.nameLabel = new System.Windows.Forms.Label();
             this.nameTextBox = new System.Windows.Forms.TextBox();
             this.showGreetingButton = new System.Windows.Forms.Button();
+            this.inventoryButton = new System.Windows.Forms.Button();
             this.layoutPanel.SuspendLayout();
             this.SuspendLayout();
             //
@@ -30,10 +31,12 @@ namespace WinFormsLab
             this.layoutPanel.Controls.Add(this.nameLabel, 0, 0);
             this.layoutPanel.Controls.Add(this.nameTextBox, 0, 1);
             this.layoutPanel.Controls.Add(this.showGreetingButton, 0, 2);
+            this.layoutPanel.Controls.Add(this.inventoryButton, 0, 3);
             this.layoutPanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.layoutPanel.Name = "layoutPanel";
             this.layoutPanel.Padding = new System.Windows.Forms.Padding(16);
-            this.layoutPanel.RowCount = 3;
+            this.layoutPanel.RowCount = 4;
+            this.layoutPanel.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.layoutPanel.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.layoutPanel.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.layoutPanel.RowStyles.Add(new System.Windows.Forms.RowStyle());
@@ -61,12 +64,21 @@ namespace WinFormsLab
             this.showGreetingButton.UseVisualStyleBackColor = true;
             this.showGreetingButton.Click += new System.EventHandler(this.showGreetingButton_Click);
             //
+            // inventoryButton
+            //
+            this.inventoryButton.AutoSize = true;
+            this.inventoryButton.Name = "inventoryButton";
+            this.inventoryButton.Text = "Open inventory";
+            this.inventoryButton.TabIndex = 3;
+            this.inventoryButton.UseVisualStyleBackColor = true;
+            this.inventoryButton.Click += new System.EventHandler(this.inventoryButton_Click);
+            //
             // MainForm
             //
             this.AcceptButton = this.showGreetingButton;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(384, 161);
+            this.ClientSize = new System.Drawing.Size(384, 200);
             this.Controls.Add(this.layoutPanel);
             this.MinimumSize = new System.Drawing.Size(300, 180);
             this.Name = "MainForm";
@@ -82,5 +94,6 @@ namespace WinFormsLab
         private System.Windows.Forms.Label nameLabel;
         private System.Windows.Forms.TextBox nameTextBox;
         private System.Windows.Forms.Button showGreetingButton;
+        private System.Windows.Forms.Button inventoryButton;
     }
 }

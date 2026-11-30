@@ -18,5 +18,13 @@ namespace WinFormsLab
                 greetingForm.ShowDialog(this);
             }
         }
+
+        private void inventoryButton_Click(object sender, EventArgs e)
+        {
+            using (var inventoryForm = new InventoryForm())
+            {
+                inventoryForm.ShowDialog(this);
+            }
+        }
     }
 }
