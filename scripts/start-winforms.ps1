@@ -20,7 +20,7 @@ if (-not $msbuild) {
     throw 'Visual Studio MSBuild was not found. Install Visual Studio with .NET desktop development.'
 }
 
-& $msbuild $project /t:Build /p:Configuration=Debug /p:Platform=AnyCPU /nologo
+& $msbuild $project /restore /t:Build /p:Configuration=Debug /p:Platform=AnyCPU /nologo
 if ($LASTEXITCODE -ne 0) {
     throw "WinForms build failed with exit code $LASTEXITCODE."
 }
