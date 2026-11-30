@@ -45,7 +45,7 @@ namespace WinFormsLab
             //
             this.nameLabel.AutoSize = true;
             this.nameLabel.Name = "nameLabel";
-            this.nameLabel.Text = "Product name:";
+            this.nameLabel.Text = "商品名：";
             //
             // nameTextBox
             //
@@ -68,7 +68,7 @@ namespace WinFormsLab
             this.saveButton.AutoSize = true;
             this.saveButton.Name = "saveButton";
             this.saveButton.TabIndex = 0;
-            this.saveButton.Text = "Save";
+            this.saveButton.Text = "保存";
             this.saveButton.UseVisualStyleBackColor = true;
             this.saveButton.Click += new System.EventHandler(this.saveButton_Click);
             //
@@ -78,7 +78,7 @@ namespace WinFormsLab
             this.cancelButton.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.cancelButton.Name = "cancelButton";
             this.cancelButton.TabIndex = 1;
-            this.cancelButton.Text = "Cancel";
+            this.cancelButton.Text = "キャンセル";
             this.cancelButton.UseVisualStyleBackColor = true;
             //
             // ProductForm
@@ -92,7 +92,7 @@ namespace WinFormsLab
             this.MinimumSize = new System.Drawing.Size(300, 160);
             this.Name = "ProductForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Product";
+            this.Text = "商品";
             this.layoutPanel.ResumeLayout(false);
             this.layoutPanel.PerformLayout();
             this.buttonsPanel.ResumeLayout(false);

@@ -42,7 +42,7 @@ namespace WinFormsLab
             this.greetingLabel.AutoEllipsis = true;
             this.greetingLabel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.greetingLabel.Name = "greetingLabel";
-            this.greetingLabel.Text = "Hello!";
+            this.greetingLabel.Text = "こんにちは！";
             this.greetingLabel.TabIndex = 0;
             //
             // closeButton
@@ -51,7 +51,7 @@ namespace WinFormsLab
             this.closeButton.AutoSize = true;
             this.closeButton.DialogResult = System.Windows.Forms.DialogResult.OK;
             this.closeButton.Name = "closeButton";
-            this.closeButton.Text = "Back";
+            this.closeButton.Text = "戻る";
             this.closeButton.TabIndex = 1;
             this.closeButton.UseVisualStyleBackColor = true;
             //
@@ -66,7 +66,7 @@ namespace WinFormsLab
             this.MinimumSize = new System.Drawing.Size(300, 180);
             this.Name = "GreetingForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Greeting";
+            this.Text = "挨拶";
             this.layoutPanel.ResumeLayout(false);
             this.layoutPanel.PerformLayout();
             this.ResumeLayout(false);
