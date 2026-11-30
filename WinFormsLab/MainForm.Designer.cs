@@ -46,7 +46,7 @@ namespace WinFormsLab
             //
             this.nameLabel.AutoSize = true;
             this.nameLabel.Name = "nameLabel";
-            this.nameLabel.Text = "Name:";
+            this.nameLabel.Text = "名前：";
             this.nameLabel.TabIndex = 0;
             //
             // nameTextBox
@@ -59,7 +59,7 @@ namespace WinFormsLab
             //
             this.showGreetingButton.AutoSize = true;
             this.showGreetingButton.Name = "showGreetingButton";
-            this.showGreetingButton.Text = "Show greeting";
+            this.showGreetingButton.Text = "挨拶を表示";
             this.showGreetingButton.TabIndex = 2;
             this.showGreetingButton.UseVisualStyleBackColor = true;
             this.showGreetingButton.Click += new System.EventHandler(this.showGreetingButton_Click);
@@ -68,7 +68,7 @@ namespace WinFormsLab
             //
             this.inventoryButton.AutoSize = true;
             this.inventoryButton.Name = "inventoryButton";
-            this.inventoryButton.Text = "Open inventory";
+            this.inventoryButton.Text = "在庫管理を開く";
             this.inventoryButton.TabIndex = 3;
             this.inventoryButton.UseVisualStyleBackColor = true;
             this.inventoryButton.Click += new System.EventHandler(this.inventoryButton_Click);
@@ -83,7 +83,7 @@ namespace WinFormsLab
             this.MinimumSize = new System.Drawing.Size(300, 180);
             this.Name = "MainForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "WinForms sample";
+            this.Text = "WinForms サンプル";
             this.layoutPanel.ResumeLayout(false);
             this.layoutPanel.PerformLayout();
             this.ResumeLayout(false);

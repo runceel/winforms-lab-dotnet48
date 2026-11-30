@@ -57,6 +57,7 @@ namespace WinFormsLab
             this.productsGrid.RowHeadersVisible = false;
             this.productsGrid.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.productsGrid.TabIndex = 0;
+            this.productsGrid.DataBindingComplete += new System.Windows.Forms.DataGridViewBindingCompleteEventHandler(this.productsGrid_DataBindingComplete);
             //
             // actionsPanel
             //
@@ -78,7 +79,7 @@ namespace WinFormsLab
             this.addButton.AutoSize = true;
             this.addButton.Name = "addButton";
             this.addButton.TabIndex = 0;
-            this.addButton.Text = "Add";
+            this.addButton.Text = "追加";
             this.addButton.UseVisualStyleBackColor = true;
             this.addButton.Click += new System.EventHandler(this.addButton_Click);
             //
@@ -87,7 +88,7 @@ namespace WinFormsLab
             this.editButton.AutoSize = true;
             this.editButton.Name = "editButton";
             this.editButton.TabIndex = 1;
-            this.editButton.Text = "Edit";
+            this.editButton.Text = "編集";
             this.editButton.UseVisualStyleBackColor = true;
             this.editButton.Click += new System.EventHandler(this.editButton_Click);
             //
@@ -96,7 +97,7 @@ namespace WinFormsLab
             this.deleteButton.AutoSize = true;
             this.deleteButton.Name = "deleteButton";
             this.deleteButton.TabIndex = 2;
-            this.deleteButton.Text = "Delete";
+            this.deleteButton.Text = "削除";
             this.deleteButton.UseVisualStyleBackColor = true;
             this.deleteButton.Click += new System.EventHandler(this.deleteButton_Click);
             //
@@ -105,7 +106,7 @@ namespace WinFormsLab
             this.refreshButton.AutoSize = true;
             this.refreshButton.Name = "refreshButton";
             this.refreshButton.TabIndex = 3;
-            this.refreshButton.Text = "Refresh";
+            this.refreshButton.Text = "更新";
             this.refreshButton.UseVisualStyleBackColor = true;
             this.refreshButton.Click += new System.EventHandler(this.refreshButton_Click);
             //
@@ -115,11 +116,11 @@ namespace WinFormsLab
             this.adjustmentLabel.AutoSize = true;
             this.adjustmentLabel.Name = "adjustmentLabel";
             this.adjustmentLabel.TabIndex = 4;
-            this.adjustmentLabel.Text = "Adjustment (+/-):";
+            this.adjustmentLabel.Text = "調整数（＋／－）：";
             //
             // adjustmentInput
             //
-            this.adjustmentInput.AccessibleName = "Stock adjustment";
+            this.adjustmentInput.AccessibleName = "在庫調整数";
             this.adjustmentInput.Maximum = 2147483647;
             this.adjustmentInput.Minimum = -2147483647;
             this.adjustmentInput.Name = "adjustmentInput";
@@ -132,7 +133,7 @@ namespace WinFormsLab
             this.adjustButton.AutoSize = true;
             this.adjustButton.Name = "adjustButton";
             this.adjustButton.TabIndex = 6;
-            this.adjustButton.Text = "Adjust stock";
+            this.adjustButton.Text = "在庫を調整";
             this.adjustButton.UseVisualStyleBackColor = true;
             this.adjustButton.Click += new System.EventHandler(this.adjustButton_Click);
             //
@@ -142,7 +143,7 @@ namespace WinFormsLab
             this.closeButton.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.closeButton.Name = "closeButton";
             this.closeButton.TabIndex = 7;
-            this.closeButton.Text = "Close";
+            this.closeButton.Text = "閉じる";
             this.closeButton.UseVisualStyleBackColor = true;
             //
             // InventoryForm
@@ -155,7 +156,7 @@ namespace WinFormsLab
             this.MinimumSize = new System.Drawing.Size(450, 300);
             this.Name = "InventoryForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Inventory";
+            this.Text = "在庫管理";
             this.layoutPanel.ResumeLayout(false);
             this.layoutPanel.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.productsGrid)).EndInit();

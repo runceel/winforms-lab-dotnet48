@@ -1,10 +1,10 @@
 # winforms-lab-dotnet48
 
 .NET Framework 4.8 と Windows Forms による複数画面のサンプルです。
-起動画面に名前を入力して **Show greeting** を押すと、挨拶画面がモーダルで開きます。
-**Back** または Esc で起動画面に戻り、起動画面を閉じるとアプリが終了します。
-名前が空の場合は `Hello!` を表示します。
-**Open inventory** から在庫一覧を開き、商品名の追加・変更・削除と在庫数の増減ができます。
+起動画面に名前を入力して **挨拶を表示** を押すと、挨拶画面がモーダルで開きます。
+**戻る** または Esc で起動画面に戻り、起動画面を閉じるとアプリが終了します。
+名前が空の場合は `こんにちは！` を表示します。
+**在庫管理を開く** から在庫一覧を開き、商品名の追加・変更・削除と在庫数の増減ができます。
 新しい商品の在庫数は 0 です。在庫数が負になる調整はできません。
 
 データはユーザーごとの `%LOCALAPPDATA%\WinFormsLab\inventory.sqlite` に保存されます。
@@ -29,6 +29,9 @@ MSBuild のパスは Visual Studio のバージョンとエディションに合
 Debug ビルド後に `powershell.exe -NoProfile -File .\tests\run-inventory-data-tests.ps1`
 でデータ操作のテストを実行できます。ARM64 Windows では SQLite の x86 ネイティブ
 バイナリを使うため、`%WINDIR%\SysWOW64\WindowsPowerShell\v1.0\powershell.exe` を使用してください。
+画面の日本語表示は対話型 Windows デスクトップ上で
+`powershell.exe -NoProfile -STA -File .\tests\run-localization-tests.ps1` で確認できます。
+ARM64 Windows の場合は同じ x86 版 PowerShell を使用してください。
 
 ## Copilot アプリからの起動
 

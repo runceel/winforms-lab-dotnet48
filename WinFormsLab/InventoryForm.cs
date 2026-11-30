@@ -74,7 +74,7 @@ namespace WinFormsLab
                     RunDatabaseAction(() =>
                     {
                         if (!adapter.UpdateName(id, form.ItemName))
-                            MessageBox.Show(this, "The product no longer exists.", "Inventory", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                            MessageBox.Show(this, "商品が存在しません。", "在庫管理", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                         RefreshProducts();
                     });
                 }
@@ -87,13 +87,13 @@ namespace WinFormsLab
             if (row == null) return;
             var id = Convert.ToInt64(row["Id"]);
             var name = Convert.ToString(row["Name"]);
-            if (MessageBox.Show(this, "Delete \"" + name + "\"?", "Inventory",
+            if (MessageBox.Show(this, "「" + name + "」を削除しますか？", "在庫管理",
                 MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
 
             RunDatabaseAction(() =>
             {
                 if (!adapter.Delete(id))
-                    MessageBox.Show(this, "The product no longer exists.", "Inventory", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show(this, "商品が存在しません。", "在庫管理", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 RefreshProducts();
             });
         }
@@ -106,15 +106,15 @@ namespace WinFormsLab
             var adjustment = decimal.ToInt32(adjustmentInput.Value);
             if (adjustment == 0)
             {
-                MessageBox.Show(this, "Enter a non-zero adjustment.", "Inventory", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(this, "0 以外の調整数を入力してください。", "在庫管理", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
 
             RunDatabaseAction(() =>
             {
                 if (!adapter.AdjustQuantity(id, adjustment))
-                    MessageBox.Show(this, "The product no longer exists, or the adjustment would put stock outside the allowed range.",
-                        "Inventory", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show(this, "商品が存在しないか、調整後の在庫数が許容範囲外です。",
+                        "在庫管理", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 RefreshProducts();
             });
         }
@@ -124,11 +124,18 @@ namespace WinFormsLab
             RunDatabaseAction(RefreshProducts);
         }
 
+        private void productsGrid_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
+        {
+            if (productsGrid.Columns.Contains("Id")) productsGrid.Columns["Id"].HeaderText = "商品 ID";
+            if (productsGrid.Columns.Contains("Name")) productsGrid.Columns["Name"].HeaderText = "商品名";
+            if (productsGrid.Columns.Contains("Quantity")) productsGrid.Columns["Quantity"].HeaderText = "在庫数";
+        }
+
         private DataRow SelectedProduct()
         {
             var selected = productsGrid.CurrentRow == null ? null : productsGrid.CurrentRow.DataBoundItem as DataRowView;
             if (selected != null) return selected.Row;
-            MessageBox.Show(this, "Select a product first.", "Inventory", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show(this, "商品を選択してください。", "在庫管理", MessageBoxButtons.OK, MessageBoxIcon.Information);
             return null;
         }
 
@@ -165,8 +172,8 @@ namespace WinFormsLab
 
         private void ShowError(Exception ex)
         {
-            MessageBox.Show(this, "Inventory could not be updated or loaded:\n" + ex.Message,
-                "Inventory", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            MessageBox.Show(this, "在庫の読み込みまたは更新に失敗しました。\n" + ex.Message,
+                "在庫管理", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
 }

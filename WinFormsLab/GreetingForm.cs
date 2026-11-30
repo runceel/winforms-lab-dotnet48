@@ -16,7 +16,7 @@ namespace WinFormsLab
         {
             base.OnShown(e);
             var name = (PersonName ?? string.Empty).Trim();
-            greetingLabel.Text = name.Length == 0 ? "Hello!" : "Hello, " + name + "!";
+            greetingLabel.Text = name.Length == 0 ? "こんにちは！" : name + "さん、こんにちは！";
         }
     }
 }

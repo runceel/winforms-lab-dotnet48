@@ -23,7 +23,7 @@ namespace WinFormsLab
         {
             if (ItemName.Length == 0)
             {
-                MessageBox.Show(this, "Enter a product name.", "Product", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(this, "商品名を入力してください。", "商品", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 nameTextBox.Focus();
                 return;
             }
